@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StrikeDesk — Breeze NFO Options Terminal</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>StrikeDesk</h1>
+  <span class="pill">ICICIdirect Breeze · NFO Options</span>
+  <span class="pill">limit-only (no market)</span>
+</header>
+<main>
+  <div class="notice">Breeze orders work only from the <b>static IP you registered with ICICI</b>. Host the backend on a DigitalOcean Droplet with a <b>Reserved IP</b> and register that IP. Re-login daily — session tokens expire. Never put AppKey/Secret in the browser; the Python backend signs requests server-side.</div>
+
+  <section class="card">
+    <h3>Backend connection</h3>
+    <div class="row">
+      <div><label>Backend base URL</label><input id="apiBaseEl" value="http://localhost:8000" /></div>
+      <div><label>&nbsp;</label><button id="saveApiBtn">Save + reload</button></div>
+      <div><label>Mock mode (preview without keys)</label><input id="mockChk" type="checkbox" style="width:auto" /></div>
+    </div>
+    <div class="muted">Deploy: frontend on Cloudflare Pages, backend on DO Droplet. Set ?api=https://api.yourdomain.com or save above. Use ?mock=0 for live.</div>
+  </section>
+
+  <section class="card">
+    <h3>1. Login (daily)</h3>
+    <div class="row">
+      <div><button id="loginBtn">Open Breeze login</button></div>
+      <div style="grid-column:span 2"><label>Paste API_Session from redirect URL</label><input id="sessionInput" placeholder="API_Session value" /></div>
+      <div><label>&nbsp;</label><button id="exchangeBtn" class="ghost">Exchange session</button></div>
+    </div>
+    <div id="loginMsgEl" class="muted"></div>
+  </section>
+
+  <section class="card">
+    <h3>2. Option chain</h3>
+    <div class="row">
+      <div><label>Symbol</label><select id="symbolInput"><option>NIFTY</option><option>BANKNIFTY</option><option>FINNIFTY</option><option>RELIANCE</option><option>TCS</option></select></div>
+      <div><label>Expiry (ISO8601)</label><input id="expiryInput" value="2025-03-06T06:00:00.000Z" /></div>
+      <div><label>&nbsp;</label><button id="loadChainBtn">Load chain</button></div>
+      <div><label>&nbsp;</label><button id="fundsBtn" class="ghost">Check funds</button></div>
+    </div>
+    <div id="chainMsgEl" class="muted"></div>
+    <div id="chainEl"></div>
+    <div id="fundsEl" class="muted"></div>
+  </section>
+
+  <section class="card" id="ticketCard">
+    <h3>3. Order ticket (limit only)</h3>
+    <div class="row">
+      <div><label>Action</label><select id="actionInput"><option value="buy">buy</option><option value="sell">sell</option></select></div>
+      <div><label>Call/Put</label><select id="rightInput"><option value="call">call</option><option value="put">put</option></select></div>
+      <div><label>Strike</label><input id="strikeInput" placeholder="22500" /></div>
+      <div><label>Qty (lot multiple)</label><input id="qtyInput" placeholder="25" /></div>
+      <div><label>Limit price</label><input id="priceInput" placeholder="120.5" /></div>
+      <div><label>&nbsp;</label><button id="placeBtn">Place limit order</button></div>
+    </div>
+    <div id="orderMsgEl" class="muted"></div>
+    <div class="muted">Breeze blocks market orders, margin/Plus orders. Max 10 order ops/sec, 100 calls/min, 5000/day. Chain is cached 20s server-side.</div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
